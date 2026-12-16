@@ -19,9 +19,9 @@ shot(sized(svg, 192), 192, 192, "icons/icon-192.png");
 shot(sized(svg, 512), 512, 512, "icons/icon-512.png");
 shot(sized(mask, 512), 512, 512, "icons/maskable-512.png");
 shot(sized(mask, 180), 180, 180, "icons/apple-touch-icon.png");
-shot(`<div style="width:1200px;height:630px;display:flex;align-items:center;gap:56px;padding:0 90px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 85% 0%,rgba(231,183,90,.4),transparent 45%),linear-gradient(135deg,#0b4f4a,#0f766e 55%,#1f8f6f)">
+shot(`<div style="width:1200px;height:630px;display:flex;align-items:center;gap:56px;padding:0 90px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;color:#fff;background:radial-gradient(900px 380px at 95% -10%,rgba(236,72,153,.7),transparent 65%),linear-gradient(120deg,#4338ca,#7c3aed)">
   ${sized(svg, 220)}<div><div style="font-size:76px;font-weight:800;letter-spacing:-2px">Kalender Hijriah</div>
   <div style="font-size:34px;opacity:.92;margin-top:10px">Tanggal hari ini · hari besar Islam<br>konversi tanggal · hisab MABIMS</div>
-  <div style="font-size:28px;color:#f6d68f;margin-top:22px;font-weight:700">hijriah.agung.my.id</div></div></div>`, 1200, 630, "og-image.png");
+  <div style="font-size:28px;color:#ffd9cf;margin-top:22px;font-weight:700">hijriah.agung.my.id</div></div></div>`, 1200, 630, "og-image.png");
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log("ikon selesai");
