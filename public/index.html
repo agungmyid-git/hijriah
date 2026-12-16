@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalender Hijriah Indonesia: Konversi Tanggal & Hari Besar Islam</title>
+<meta name="description" content="Kalender Hijriah dengan padanan Masehi, hari besar Islam, konversi tanggal dua arah, dan data hisab hilal kriteria MABIMS. Mengikuti ketetapan Kemenag.">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalender Hijriah Indonesia">
+<meta property="og:description" content="Tanggal Hijriah hari ini, kalender bulanan, hari besar Islam, konversi tanggal, dan data hisab hilal MABIMS.">
+<meta property="og:url" content="https://hijriah.agung.my.id/">
+<meta property="og:image" content="https://hijriah.agung.my.id/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hijriah">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <a class="home" href="/" title="Ke bulan ini">
+        <img class="logo" src="icons/favicon.svg" width="34" height="34" alt="">
+        <span class="brand-name">Kalender Hijriah</span>
+      </a>
+      <a class="support" href="https://saweria.co/agungmyid" target="_blank" rel="noopener" title="Dukung pengembangan lewat Saweria"><span aria-hidden="true">♥</span> Dukung</a>
+      <button type="button" class="install" id="install" hidden>Pasang aplikasi</button>
+      <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
+    </div>
+    <div class="today" id="today" aria-live="polite"></div>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <section class="card cal" aria-labelledby="calTitle">
+      <div class="cal-head">
+        <button type="button" class="nav" id="prev" aria-label="Bulan sebelumnya">‹</button>
+        <div class="cal-title">
+          <h1 id="calTitle"></h1>
+          <p id="calSub" class="muted"></p>
+        </div>
+        <button type="button" class="nav" id="next" aria-label="Bulan berikutnya">›</button>
+      </div>
+      <div class="cal-tools">
+        <div class="seg" role="tablist" aria-label="Jenis kalender">
+          <button type="button" role="tab" id="modeH" aria-selected="true">Hijriah</button>
+          <button type="button" role="tab" id="modeM" aria-selected="false">Masehi</button>
+        </div>
+        <label class="sr" for="selMonth">Bulan</label>
+        <select id="selMonth"></select>
+        <label class="sr" for="selYear">Tahun</label>
+        <input id="selYear" type="number" inputmode="numeric">
+        <button type="button" class="btn ghost" id="goToday">Hari ini</button>
+      </div>
+      <div class="grid" id="grid" role="grid"></div>
+      <ul class="legend" aria-label="Keterangan">
+        <li><span class="sw sw-besar"></span>Hari besar</li>
+        <li><span class="sw sw-sunah"></span>Amalan sunah</li>
+        <li><span class="sw sw-haram"></span>Dilarang puasa</li>
+        <li><span class="sw sw-jumat"></span>Jumat</li>
+        <li><span class="sw sw-today"></span>Hari ini</li>
+      </ul>
+      <p class="note" id="calNote"></p>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="selTitle">
+        <h2 id="selTitle">Tanggal terpilih</h2>
+        <div id="selected"></div>
+      </section>
+
+      <section class="card" aria-labelledby="convTitle">
+        <h2 id="convTitle">Konversi tanggal</h2>
+        <div class="seg small" role="tablist" aria-label="Arah konversi">
+          <button type="button" role="tab" id="convM" aria-selected="true">Masehi → Hijriah</button>
+          <button type="button" role="tab" id="convH" aria-selected="false">Hijriah → Masehi</button>
+        </div>
+        <form id="convForm" class="conv" autocomplete="off">
+          <div id="convInM" class="row">
+            <label>Tanggal Masehi <input type="date" id="inDate" min="1882-11-13" max="2204-01-04"></label>
+          </div>
+          <div id="convInH" class="row three" hidden>
+            <label>Tanggal <input type="number" id="inHd" min="1" max="30" inputmode="numeric"></label>
+            <label>Bulan <select id="inHm"></select></label>
+            <label>Tahun H <input type="number" id="inHy" inputmode="numeric"></label>
+          </div>
+        </form>
+        <div class="result" id="convOut" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="hisabTitle">
+        <h2 id="hisabTitle">Data hisab awal bulan</h2>
+        <div id="hisab"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card events" aria-labelledby="evTitle">
+    <div class="ev-head">
+      <h2 id="evTitle"></h2>
+      <div class="ev-tools">
+        <button type="button" class="btn ghost" id="evPrev" aria-label="Tahun sebelumnya">‹</button>
+        <button type="button" class="btn ghost" id="evNext" aria-label="Tahun berikutnya">›</button>
+        <button type="button" class="btn" id="ics">Unduh ke kalender (.ics)</button>
+      </div>
+    </div>
+    <ol class="ev-list" id="evList"></ol>
+  </section>
+
+  <section class="card about">
+    <h2>Tentang perhitungan</h2>
+    <p>Awal bulan dihitung dengan <b>hisab kriteria MABIMS</b> (Neo MABIMS, berlaku di Indonesia sejak 2022): pada saat Matahari terbenam setelah ijtimak, tinggi hilal minimal 3° dan elongasi minimal 6,4°. Posisi Bulan dan Matahari dihitung dengan algoritma Jean Meeus untuk pengamat di Banda Aceh, titik barat Indonesia tempat hilal paling tinggi.</p>
+    <p>Bulan yang sudah ditetapkan pemerintah, baik lewat Kalender Hijriah Indonesia terbitan Ditjen Bimas Islam maupun sidang isbat awal Ramadan dan Syawal sejak 1436 H, memakai tanggal resmi tersebut dan diberi tanda <span class="tag resmi">resmi</span>. Tanggal lain adalah perkiraan hisab dan bisa berbeda satu hari dengan keputusan sidang isbat atau dengan ormas yang memakai kriteria lain.</p>
+    <p>Jangkauan: 1 Muharam 1300 H (13 November 1882) sampai akhir Zulhijah 1630 H (Januari 2204). Semua perhitungan berjalan di perangkat Anda dan bisa dipakai tanpa internet.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Referensi: <a href="https://sihat.kemenag.go.id/kalender-hijriah" target="_blank" rel="noopener">Kalender Hijriah SIHAT Kemenag</a>. Kode sumber di <a href="https://github.com/agungmyid-git/hijriah" target="_blank" rel="noopener">GitHub</a>.</p>
+</footer>
+
+<script src="astro.js"></script>
+<script src="table.js"></script>
+<script src="data.js"></script>
+<script src="hijri.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
