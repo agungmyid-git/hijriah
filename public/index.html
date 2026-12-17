@@ -26,17 +26,19 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div class="topbar" id="topbar">
+  <div class="brand">
+    <a class="home" href="/" title="Ke bulan ini">
+      <img class="logo" src="icons/favicon.svg" width="34" height="34" alt="">
+      <span class="brand-name">Kalender Hijriah</span>
+    </a>
+    <a class="support" href="https://saweria.co/agungmyid" target="_blank" rel="noopener" title="Dukung pengembangan lewat Saweria"><span aria-hidden="true">♥</span> Dukung</a>
+    <button type="button" class="install" id="install" hidden>Pasang aplikasi</button>
+    <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
+  </div>
+</div>
 <header class="hero">
   <div class="hero-in">
-    <div class="brand">
-      <a class="home" href="/" title="Ke bulan ini">
-        <img class="logo" src="icons/favicon.svg" width="34" height="34" alt="">
-        <span class="brand-name">Kalender Hijriah</span>
-      </a>
-      <a class="support" href="https://saweria.co/agungmyid" target="_blank" rel="noopener" title="Dukung pengembangan lewat Saweria"><span aria-hidden="true">♥</span> Dukung</a>
-      <button type="button" class="install" id="install" hidden>Pasang aplikasi</button>
-      <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
-    </div>
     <div class="today" id="today" aria-live="polite"></div>
   </div>
 </header>
@@ -137,5 +139,11 @@
 <script src="data.js"></script>
 <script src="hijri.js"></script>
 <script src="app.js"></script>
+<script>
+// Bar judul menempel di atas: beri latar saat halaman sudah digulung.
+const topbar = document.getElementById("topbar");
+const onScroll = () => topbar.classList.toggle("stuck", scrollY > 4);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
 </body>
 </html>

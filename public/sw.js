@@ -1,5 +1,5 @@
 // Service worker: simpan file aplikasi agar bisa dipakai offline.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "hijriah-" + VERSION;
 const ASSETS = ["/", "/index.html", "/style.css", "/astro.js", "/table.js", "/data.js", "/hijri.js", "/app.js", "/manifest.webmanifest",
   "/icons/favicon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/fonts/jakarta.woff2", "/favicon.ico"];

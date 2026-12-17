@@ -75,10 +75,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(900px 380px at 95% -10%, color-mix(in srgb, var(--hero-c) 70%, transparent), transparent 65%),
     radial-gradient(700px 300px at -10% 120%, rgba(45,212,167,.35), transparent 60%),
     linear-gradient(120deg, var(--hero-a), var(--hero-b));
-  padding: calc(14px + env(safe-area-inset-top)) 20px 56px;
+  margin-top: calc(-1 * var(--topbar-h));
+  padding: calc(var(--topbar-h) + 12px) 20px 56px;
+}
+/* Bar judul: menempel di atas saat digulung; transparan di atas hero */
+:root { --topbar-h: calc(62px + env(safe-area-inset-top)); }
+html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
+.topbar {
+  position: sticky; top: 0; z-index: 30; min-height: var(--topbar-h);
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px; color: #fff;
+  transition: background-color .2s, box-shadow .2s, backdrop-filter .2s;
+}
+.topbar.stuck {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--hero-a) 92%, transparent), color-mix(in srgb, var(--hero-b) 92%, transparent));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(20,16,60,.22);
 }
 .hero-in { max-width: var(--maxw); margin: 0 auto; }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; max-width: var(--maxw); margin: 0 auto; }
 .home { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-right: auto; }
 .logo { border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
 .brand-name { font-weight: 700; font-size: 17px; }
@@ -88,7 +102,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .theme { width: 36px; height: 34px; padding: 0; }
 .support span { color: #ff8fa3; }
-.today { margin-top: 26px; text-align: center; }
+.today { margin-top: 12px; text-align: center; }
 .today-label { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; opacity: .8; font-weight: 600; }
 .today-ar { font-size: clamp(30px, 6vw, 46px); line-height: 1.5; color: var(--hero-ar); margin-top: 4px; }
 .today-h { font-size: clamp(24px, 4.5vw, 36px); font-weight: 800; letter-spacing: -.02em; }
@@ -227,7 +241,7 @@ select, input[type="number"], input[type="date"] {
 .about p { color: var(--muted); margin-bottom: 8px; font-size: 14px; }
 .about b { color: var(--ink); }
 .foot { text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.6; padding: 8px 16px calc(28px + env(safe-area-inset-bottom)); }
-@media print { .hero, .side, .cal-tools, .nav, .ev-tools, .about, .foot { display: none !important; } main { margin-top: 0; } .card { box-shadow: none; } }
+@media print { .topbar, .hero, .side, .cal-tools, .nav, .ev-tools, .about, .foot { display: none !important; } main { margin-top: 0; } .card { box-shadow: none; } }
 .sel-ar, .res-ar { text-align: left; }
 .kv { grid-template-columns: minmax(0, 1fr) auto; }
 .kv dd { white-space: nowrap; }
