@@ -68,14 +68,6 @@ p { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* Hero */
-.hero {
-  color: #fff;
-  background: linear-gradient(90deg,#21135877,transparent 70%),
-    none center 61% / cover no-repeat, #211258;
-  margin-top: calc(-1 * var(--topbar-h));
-  padding: calc(var(--topbar-h) + 12px) 20px 56px;
-}
 /* Bar judul: menempel di atas saat digulung; transparan di atas hero */
 :root { --topbar-h: calc(62px + env(safe-area-inset-top)); }
 html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
@@ -262,24 +254,13 @@ select, input[type="number"], input[type="date"] {
 .dow { padding:8px 0; }
 .cell.sel.today { background: #5041ce; color:white; box-shadow:0 3px 10px #4338ca44; }
 .cell.sel.today :is(.big,.sub,.ev,.corner), .cell.sel.today::before { color:white; }
-@media (min-width: 1450px) {
-  .hero { background-image:linear-gradient(90deg,#211258,transparent 20% 87%,#211258),none; background-size:1440px 100%,1440px auto; }
-}
-@media (max-width: 1000px) {
-  .hero { background-position:center,77% center; }
-}
 @media (max-width: 760px) {
-  .hero { background-image:linear-gradient(90deg,#170b4ded,#231051ab 43%,transparent 78%),none;
-    background-size:cover,auto 82%; background-position:center,94% bottom; padding-inline:16px; }
-  .hero-in { margin-top:6px; }
   .topbar { padding-inline:16px; }
   .today-m { font-size:14px; }
   .next { font-size:12px; background:#271450bb; }
 }
 @media (max-width: 560px) {
-  .hero {
-    background-image:linear-gradient(#160947 32%,transparent 53%),linear-gradient(90deg,#1b0c50 10%,#1b0c50aa 50%,transparent 83%),none;
-    background-size:cover,cover,auto 67%; background-position:center,center,calc(100% + 48px) bottom; }
+
   .brand-name { font-size:14px; }
   .brand, .home { gap:6px; }
   .brand:has(.install:not([hidden])) .brand-name { position:absolute; clip-path:inset(50%); }
@@ -298,14 +279,6 @@ select, input[type="number"], input[type="date"] {
 }
 
 :root{--sheet:url("sky.webp")}
-.hero{position:relative;isolation:isolate;background:#251f60;overflow:hidden;padding-top:calc(var(--topbar-h) + 16px)}
-.sky,.shade,.scene{position:absolute;inset:0;pointer-events:none}
-.sky{z-index:-2;overflow:hidden;max-width:1660px;margin:auto}
-.scene{background-image:var(--sheet);background-repeat:no-repeat;background-size:100% 500%;background-position:center var(--offset);transition:opacity .8s ease;opacity:0;inset:-3px 0}
-.shade{z-index:-1;background:linear-gradient(90deg,#100934df,#231653aa 30%,transparent 54%),linear-gradient(#2013524d,transparent 25%)}
-#nightDisk{position:absolute;top:23%;left:53%;width:clamp(48px,5.4vw,78px);filter:drop-shadow(0 0 13px #fff3c955);opacity:0;transition:opacity .7s}
-body[data-sky="4"] #nightDisk,body[data-sky="0"] #nightDisk{opacity:1}
-body[data-sky="2"] .shade,body[data-sky="1"] .shade{background:linear-gradient(90deg,#eefafff5,#e5f4ffb8 28%,transparent 53%)}
 :is(body[data-sky="1"],body[data-sky="2"]) :is(#today,.topbar:not(.stuck) .home){color:#12254c;text-shadow:0 1px 8px #ffffff88;--hero-ar:#422f87}
 .today-label::before{background:currentColor}.next,.support,.install,.theme{background:#1b1249ba}
 body:is([data-sky="1"],[data-sky="2"]) .next{background:#ffffffc9;border-color:white}
@@ -329,23 +302,11 @@ body:is([data-sky="1"],[data-sky="2"]) .next{background:#ffffffc9;border-color:w
 .lessons h3{margin:14px 0 6px}.lessons p,.fine,.refs{margin:8px 0}
 #insight,#hilalExample{padding:12px;background:var(--gold-soft);border-radius:12px}
 #learn a{color:var(--gold);font-weight:600}
-@media(min-width:1661px){.sky{mask-image:linear-gradient(90deg,transparent,black 10% 92%,transparent)}}
 @media(max-width:960px){.lab{gap:20px;grid-template-columns:1fr 1fr}.orbit{gap:7px}#luna{width:60px}.lessons{grid-template-columns:1fr;gap:0}}
 @media(max-width:760px){
 .lab{grid-template-columns:1fr;gap:14px}.falak{padding:14px}.orbit{gap:15px}
-.hero{padding-bottom:66px}.sky{width:118%;left:auto;right:-6%}
-#nightDisk{left:55%;width:46px}
 }
 @media(max-width:560px){
-.hero{padding-top:calc(var(--topbar-h) + 6px);padding-bottom:59px}
-.sky{width:145%;height:68%;top:auto;bottom:0;right:-8%;mask-image:linear-gradient(transparent,black 24%)}
-#nightDisk{top:13%;left:68%;width:40px}
-.shade{background:linear-gradient(90deg,#1d114db5,transparent 79%)}
-body[data-sky="0"] .hero{background:#5458ad}
-body[data-sky="3"] .hero{background:#663c72}
-body[data-sky="2"] .hero,body[data-sky="1"] .hero{background:#cfe8ff}
-body[data-sky="2"] .shade,body[data-sky="1"] .shade{background:linear-gradient(90deg,#effbffdb,transparent 81%)}
-body[data-sky="2"] .sky{mask-image:linear-gradient(transparent,black 12%)}
 .today-label{font-size:10px;letter-spacing:.09em}.today-h{margin-top:2px}.today-ar{font-size:23px}
 .today-m{font-size:12px}.next{margin-top:64px;font-size:11px}.falrow h2{font-size:18px}
 #times button{font-size:12px}#light,#clockLabel,#phaseName,#autoSky{font-size:12px}
@@ -354,10 +315,57 @@ body[data-sky="2"] .sky{mask-image:linear-gradient(transparent,black 12%)}
 @media(prefers-reduced-motion:reduce){.scene,#nightDisk{transition:none}}
 @media print{.falak{display:none}}
 main{position:relative}
-@media(max-width:560px){
-.next{margin-top:12px}
-.hero{min-height:340px}
-#nightDisk{top:12%;left:68%}
-body[data-sky="1"] .shade,body[data-sky="2"] .shade{background:linear-gradient(115deg,#eefaffef 10%,#eefaff99 34%,transparent 61%)}
-}
+
 @media(max-width:365px){.today-m{max-width:none;font-size:11px}.next{font-size:10px}}
+
+/* Setiap pemandangan adalah satu dari lima panel 3:1.
+   Titik tengah kubah berada di sekitar 80% lebar ilustrasi. */
+.hero {
+  --art:clamp(600px,calc(64vw + 360px),1140px);
+  --sky-color:#211951;--horizon:#371a6c;--land:#170e4b;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(to bottom,var(--sky-color) 20%,var(--horizon) 85%,var(--land));color:white;
+  margin-top:calc(-1 * var(--topbar-h));
+  min-height:calc(356px + env(safe-area-inset-top));
+  padding:calc(var(--topbar-h) + clamp(8px,4vw - 22px,14px)) clamp(16px,2vw,20px) 50px;
+}
+body[data-sky="0"] .hero{--sky-color:#4956b5;--horizon:#f2b2d0;--land:#514991}
+body[data-sky="1"] .hero{--sky-color:#87b9f2;--horizon:#ffe4b8;--land:#8c92bd}
+body[data-sky="2"] .hero{--sky-color:#328be7;--horizon:#c9e7ff;--land:#588ab8}
+body[data-sky="3"] .hero{--sky-color:#644577;--horizon:#f48655;--land:#43274a}
+body[data-sky="4"] .hero{--sky-color:#170e4b;--horizon:#472575;--land:#130e41}
+.sky,.scene,.shade{position:absolute;pointer-events:none}
+.sky {
+  z-index:-2;overflow:visible;width:var(--art);height:auto;aspect-ratio:3/1;
+  bottom:min(0px,calc((356px - var(--art)/3)*.6));
+  right:max(calc(50% - 570px),calc(20% - var(--art)*.2));
+
+}
+.scene{
+  inset:0;background:var(--sheet) center var(--offset) / 100% 500% no-repeat;
+  clip-path:inset(1% 0);opacity:0;transition:opacity .75s ease;
+  mask-image:linear-gradient(transparent,black 13%),linear-gradient(to right,transparent,black 14% 92%,transparent);mask-composite:intersect;
+}
+.shade{inset:0;z-index:-1;background:linear-gradient(100deg,#0d072dba,transparent 55%),linear-gradient(#20135233,transparent 25%)}
+body:is([data-sky="1"],[data-sky="2"]) .shade{background:linear-gradient(104deg,#eefafffc,#e5f4ffaf 29%,transparent 53%)}
+#nightDisk {
+  left:clamp(53%,calc(110% - 60vw),77%);top:clamp(-30px,calc(36vw - 194px),90px);
+  position:absolute;width:6%;opacity:0;transition:opacity .75s ease;filter:drop-shadow(0 0 12px #fff3c955);
+}
+body[data-sky="4"] #nightDisk,body[data-sky="0"] #nightDisk{opacity:1}
+.hero .today-h{font-size:clamp(21px,calc(2.55vw + 13px),42px);line-height:1.35}
+.hero .today-ar{font-size:clamp(22px,calc(1.6vw + 17px),35px)}
+.hero .today-m{font-size:clamp(11px,calc(.64vw + 9px),16px)}
+.hero .today-label{font-size:clamp(10px,calc(.4vw + 8px),12px);letter-spacing:.09em}
+.hero .next{font-size:clamp(10px,calc(.6vw + 8px),14px);padding:6px clamp(8px,1vw,14px);margin-top:clamp(12px,calc(185px - 34vw),53px);max-width:max(65%,270px)}
+@media(max-width:760px){
+
+  .hero .today-m{max-width:none}
+  .shade{background:linear-gradient(120deg,#190e4fb3,transparent 67%)}
+  body:is([data-sky="1"],[data-sky="2"]) .shade{background:linear-gradient(125deg,#effafffa,#e2f3ff99 36%,transparent 65%)}
+}
+
+
+
+
+@media(prefers-reduced-motion:reduce){.scene,#nightDisk{transition:none}}
