@@ -307,6 +307,7 @@ $('cycle').oninput=e=>{let h=H.fromDay(state.sel);if(!h)return;state.sel=H.toDay
 $('autoSky').onclick=()=>{manual=null;$('goToday').click()};
 function paintSky(){
  const now=new Date(), day=state.sel, h=H.fromDay(day);if(!h)return;
+ const simLink=$('sim3d');if(simLink)simLink.href='/simulasi-3d?date='+H.toIso(day);
  const hour=manual===null?now.getHours():hours[manual],min=manual===null?now.getMinutes():0,idx=skytime(hour);
  follow=day===today;
  const sim=manual!==null||!follow;

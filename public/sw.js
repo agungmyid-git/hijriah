@@ -1,7 +1,7 @@
 // Service worker: simpan file aplikasi agar bisa dipakai offline.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "hijriah-" + VERSION;
-const ASSETS = ["/", "/index.html", "/style.css", "/sky.webp", "/astro.js", "/table.js", "/data.js", "/hijri.js", "/app.js", "/manifest.webmanifest",
+const ASSETS = ["/", "/index.html", "/style.css", "/sky.webp", "/simulasi-3d", "/orbit-earth_atmos_2048.jpg", "/orbit-moon_1024.jpg", "/orbit-earth_clouds_1024.png", "/astro.js", "/table.js", "/data.js", "/hijri.js", "/app.js", "/manifest.webmanifest",
   "/icons/favicon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/fonts/jakarta.woff2", "/favicon.ico"];
 
 self.addEventListener("install", (e) => {

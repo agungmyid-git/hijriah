@@ -369,3 +369,9 @@ body[data-sky="4"] #nightDisk,body[data-sky="0"] #nightDisk{opacity:1}
 
 
 @media(prefers-reduced-motion:reduce){.scene,#nightDisk{transition:none}}
+
+.falhead{flex-wrap:wrap}
+#sim3d{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;background:linear-gradient(110deg,#362790,#5752df);color:white;text-decoration:none;font-size:13px;font-weight:700;border-radius:22px}
+#sim3d:hover{filter:brightness(1.15)}
+.falhead #autoSky{margin-left:auto}
+@media(max-width:530px){.falhead #autoSky{order:1}.falhead #sim3d{order:2;width:100%;padding:10px}.falhead h2{white-space:nowrap}}
