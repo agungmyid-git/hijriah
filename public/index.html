@@ -37,13 +37,32 @@
     <button type="button" class="theme" id="theme" aria-label="Ganti tema">☾</button>
   </div>
 </div>
-<header class="hero">
+<header class="hero"><div class="sky" aria-hidden="true"><div class="scene" style="--offset:0%"></div><div class="scene" style="--offset:25%"></div><div class="scene" style="--offset:50%"></div><div class="scene" style="--offset:75%"></div><div class="scene" style="--offset:100%"></div><div id="nightDisk"></div></div><div class="shade"></div>
   <div class="hero-in">
     <div class="today" id="today" aria-live="polite"></div>
   </div>
 </header>
 
-<main>
+<main><section class="card falak" aria-label="Ilmu falak">
+<div class="falrow"><h2>Ilmu Falak</h2><button id="autoSky" type="button">Ikuti waktu sekarang</button></div>
+<div class="lab">
+<div><div class="falrow"><strong id="timeTitle"></strong><span id="clockLabel"></span></div>
+<div id="times"></div>
+</div>
+<div class="orbit"><div id="luna"></div><div class="phase"><div class="falrow"><b id="phaseName"></b><span id="light"></span></div>
+<input type="range" id="cycle" min="1" max="30" aria-label="Tanggal Hijriah untuk simulasi fase Bulan">
+<div class="falrow"><small>1</small><strong id="hLabel"></strong><small id="lastDay"></small></div></div></div>
+</div>
+<details id="learn"><summary>Bagaimana membaca langit dalam Islam?</summary>
+<div class="lessons">
+<article><h3>Mengapa bentuk Bulan berubah?</h3><p>Matahari menerangi separuh Bulan. Saat Bulan mengorbit Bumi, kita melihat porsi yang berbeda dari sisi terang itu. Geser tanggal dari awal ke akhir bulan dan amati kapan bagian terang mulai mengecil.</p><p id="insight"></p></article>
+<article><h3>Dari ijtimak ke rukyatulhilal</h3><p>Saat ijtimak, Bulan dan Matahari memiliki bujur ekliptika yang sama dilihat dari Bumi. Setelah itu, sabit muda berpeluang tampak di ufuk barat selepas Matahari terbenam. Pengamatan ini disebut rukyatulhilal.</p><p>Hisab memperkirakan posisi Bulan. Kriteria MABIMS mensyaratkan tinggi minimal 3° dan jarak sudut dari Matahari (elongasi) minimal 6,4°. Awan dan cahaya senja tetap bisa menghalangi pengamatan.</p><p id="hilalExample"></p><a href="#hisabTitle">Lihat data hisab awal bulan</a></article>
+<article><h3>Matahari dan waktu salat</h3><p>Perhatikan bayangan tongkat tegak sepanjang hari. Setelah Matahari melewati meridian setempat, bayangan kembali memanjang. Peralihan ini menandai masuknya Zuhur. Panjang bayangan juga menjadi acuan Asar.</p><p>Maghrib dimulai ketika Matahari terbenam. Hilangnya cahaya merah senja menandai Isya. Subuh dimulai saat fajar sadik, cahaya yang membentang di ufuk timur.</p><p>Jam suasana di atas hanya untuk ilustrasi. Gunakan jadwal salat sesuai lokasi Anda.</p></article>
+</div>
+<p class="fine">Ilustrasi menunjukkan perkiraan bagian cakram Bulan yang terang. Arah sabit dan letaknya disederhanakan. Gambar tidak memprediksi apakah Bulan terlihat dari lokasi Anda. Untuk awal Ramadan, Syawal, dan Zulhijah di Indonesia, ikuti keputusan pemerintah.</p>
+<p class="refs">Bacaan lanjutan &nbsp; <a href="https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a5f2ab57a51eee8abdc3f1466819dbfe.pdf#page=59">Kemenag · Hisab rukyat</a> · <a href="https://stageof-balikpapan.bmkg.go.id/geofisika/hilal">BMKG · Hilal</a> · <a href="https://science.nasa.gov/moon/moon-phases/">NASA · Fase Bulan</a></p>
+</details></section>
+
   <div class="layout">
     <section class="card cal" aria-labelledby="calTitle">
       <div class="cal-head">

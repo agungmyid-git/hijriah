@@ -1,7 +1,7 @@
 // Service worker: simpan file aplikasi agar bisa dipakai offline.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "hijriah-" + VERSION;
-const ASSETS = ["/", "/index.html", "/style.css", "/senja.webp", "/astro.js", "/table.js", "/data.js", "/hijri.js", "/app.js", "/manifest.webmanifest",
+const ASSETS = ["/", "/index.html", "/style.css", "/sky.webp", "/astro.js", "/table.js", "/data.js", "/hijri.js", "/app.js", "/manifest.webmanifest",
   "/icons/favicon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/fonts/jakarta.woff2", "/favicon.ico"];
 
 self.addEventListener("install", (e) => {
