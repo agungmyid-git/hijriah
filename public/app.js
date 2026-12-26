@@ -1,4 +1,72 @@
-// Tampilan Kalender Hijriah.
+(()=>{
+const paths={
+home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
+cal:'M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M8 14H9M12 14H13M16 14H17M8 17H9M12 17H13',
+fal:'M20 14A9 9 0 1 1 10 3A8 8 0 0 0 20 14ZM18 2V8M15 5H21',
+sim:'M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12ZM2 18C-2 12 20 2 22 6S4 22 2 18Z',
+more:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+conv:'M3 7H21L16 2M21 17H3L8 22',
+sel:'M12 2A8 8 0 0 0 4 10Q4 15 12 22Q20 15 20 10A8 8 0 0 0 12 2ZM15 10A3 3 0 1 1 9 10A3 3 0 0 1 15 10',
+star:'M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z',
+learn:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+dawn:'M2 17H22M5 21H19M6 16A6 6 0 0 1 18 16M12 7V2M9 5L12 2L15 5M2 9L4 11M22 9L20 11',
+sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
+dusk:'M2 17H22M5 21H19M6 16A6 6 0 0 1 18 16M12 7V2M9 4L12 7L15 4M2 9L4 11M22 9L20 11',
+morning:'M1 17H23M6 17A6 6 0 0 1 18 17M12 7V4M3 9L5 11M21 9L19 11M5 21H19',
+info:'M22 12A10 10 0 1 1 2 12A10 10 0 0 1 22 12M12 11V17M12 7V7.5'}
+const sym=k=>'<svg class="ico1" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+const one=q=>document.querySelector(q),inject=(q,k)=>one(q).insertAdjacentHTML('afterbegin',sym(k))
+const darkPref=matchMedia('(prefers-color-scheme:dark)')
+if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=darkPref.matches?'dark':'light'
+
+one('.home').insertAdjacentHTML('afterend','<nav class="menus" aria-label="Navigasi utama"></nav>')
+one('.hero').insertAdjacentHTML('afterbegin','<div aria-hidden="true" class="mist"></div><div class="sparks" aria-hidden="true">'+Array.from({length:54},(_,i)=>'<i style="top:'+((i*37)%53)+'%;left:'+((i*19)%100)+'%;animation-delay:-'+i%7+'s"></i>').join('')+'</div><div class="aura" aria-hidden="true"></div>')
+const navLabels={home:'Beranda',cal:'Kalender',fal:'Falak',sim:'Simulasi 3D',more:'Lainnya',conv:'Konversi tanggal',sel:'Tanggal terpilih',his:'Data hisab awal bulan',star:'Hari besar Islam',info:'Tentang perhitungan',learn:'Panduan ilmu falak'}
+const targets={home:'.hero',cal:'.cal',fal:'.falak',conv:'[aria-labelledby="convTitle"]',sel:'[aria-labelledby="selTitle"]',his:'[aria-labelledby="hisabTitle"]',star:'.events',info:'.about',learn:'#learn'}
+const navHtml=keys=>keys.map(k=>'<button type="button" data-jump="'+k+'">'+sym(k=='his'?'fal':k)+navLabels[k]+'</button>').join('')
+let mainNav=navHtml(['home','cal','fal','sim','more'])
+one('.menus').innerHTML=mainNav
+document.body.insertAdjacentHTML('beforeend','<nav class="quick" aria-label="Navigasi ponsel">'+mainNav+'</nav><dialog id="moreBox" aria-labelledby="extras"><div class="falrow"><h2 id="extras">Lainnya</h2><button id="dismiss" aria-label="Tutup">×</button></div><div class="tools">'+navHtml(['sel','conv','his','star','learn','info'])+'</div></dialog>')
+one('#dismiss').onclick=()=>one('#moreBox').close()
+for(let b of document.querySelectorAll('[data-jump]'))b.onclick=()=>{
+ let k=b.dataset.jump
+ if(k==='more')return one('#moreBox').showModal()
+ one('#moreBox').close()
+ if(k==='sim')return one('#sim3d').click()
+ if(k==='home')return scrollTo(0,0)
+ if(k==='learn')one('#learn').open=true
+ one(targets[k]).scrollIntoView({block:'start'})
+}
+function setNav(){
+ let k='home'
+ if(scrollY>90)for(let id of ['fal','cal','sel','star'])if(one(targets[id]).getBoundingClientRect().top<innerHeight*.46)k=['sel','star'].includes(id)?'more':id
+ document.querySelectorAll('nav [data-jump]').forEach(b=>{b.classList.toggle('on',b.dataset.jump==k);if(b.dataset.jump==k)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')})
+}
+addEventListener('scroll',setNav,{passive:true});setNav()
+for(let [s,k] of Object.entries({'.falhead h2':'fal','#selTitle':'sel','#convTitle':'conv','#hisabTitle':'sim','.about h2':'info','#learn summary':'learn'}))inject(s,k)
+document.addEventListener("DOMContentLoaded",()=>{;[...one('#times').children].forEach((b,i)=>b.insertAdjacentHTML('afterbegin',sym(['dawn','morning','sun','dusk','fal'][i])))})
+function evIcons(){if(!one('#evTitle svg'))inject('#evTitle','star');document.querySelectorAll('.ev-name').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',sym(b.closest('.mk-sunah')?'fal':'star'))})}
+new MutationObserver(evIcons).observe(one('#evList'),{childList:true});evIcons()
+one('.foot').insertAdjacentHTML('afterbegin','<div class="related"><a href="https://hijriah.agung.my.id/">Kalender Hijriah</a><a href="https://zakat.agung.my.id/">Kalkulator Zakat</a><a href="https://pajak.agung.my.id/">Kalkulator Pajak</a></div>')
+let moonImg=new Image(),texData,moonState
+function showMoon(angle,lit){
+ moonState=[angle,lit];if(!texData)return
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=200
+ let ctx=canvas.getContext('2d'),img=ctx.createImageData(200,200),a=img.data,L=2*lit-1,T=Math.sqrt(Math.max(0,1-L*L))*(angle<180?1:-1)
+ for(let i=0;i<40000;i++){let x=(i%1000%200-99.5)/100,y=(Math.floor(i/200)-99.5)/100,z=1-x*x-y*y;if(z<0)continue;z=Math.sqrt(z)
+ let j=4*(Math.floor(512+Math.atan2(x,z)*512/Math.PI)+1024*Math.floor(256+Math.asin(y)*512/Math.PI)),f=.13+1.26*Math.max(0,z*L+x*T)**.35
+ for(let d=0;d<3;d++)a[i*4+d]=texData[j+d]*f*[1.06,1.02,.94][d]+[4,9,20][d]
+ a[4*i+3]=Math.min(255,z*z*16000)}
+ ctx.putImageData(img,0,0);one('#luna').replaceChildren(canvas)
+ let c=canvas.cloneNode();c.getContext('2d').drawImage(canvas,0,0);one('#nightDisk').replaceChildren(c)
+}
+moonImg.onload=()=>{let c=document.createElement('canvas');c.width=1024;c.height=512;let ctx=c.getContext('2d');ctx.drawImage(moonImg,0,0);texData=ctx.getImageData(0,0,1024,512).data;if(moonState)showMoon(...moonState)}
+moonImg.src='orbit-moon_1024.jpg'
+;one('.lab').append(one('#sim3d'))
+;
+
+
+;// Tampilan Kalender Hijriah.
 (function () {
   "use strict";
   const H = window.Hijri, D = H.DATA;
@@ -326,7 +394,7 @@ function paintSky(){
  $('autoSky').disabled=!sim;
  $('autoSky').textContent=sim?'Kembali ke sekarang':'● Otomatis';
  $('luna').innerHTML=disk(angle,lit,'phaseGlow');
- $('nightDisk').innerHTML=disk(angle,lit,'skyGlow');
+ $('nightDisk').innerHTML=disk(angle,lit,'skyGlow');showMoon(angle,lit);
  $('phaseName').textContent=faces[index];
  const pct=(lit*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%';
  $('light').textContent=pct+' terang';
@@ -355,8 +423,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
   $("inHm").innerHTML = D.bulanH.map((n, i) => `<option value="${i + 1}">${n}</option>`).join("");
   if (th) { $("inHd").value = th.d; $("inHm").value = th.m; $("inHy").value = th.y; }
   $("inDate").value = H.toIso(today);
-  if (!fromHash()) showDay(today, "h");
+  const dateParam=new URLSearchParams(location.search).get('date');
+  const returned=dateParam && H.isoDay(dateParam);
+  if(Number.isInteger(returned)&&H.fromDay(returned)&&!location.hash){
+    state.sel=returned; history.replaceState(null,'',location.pathname);showDay(returned,"h");
+  }else if (!fromHash()) showDay(today, "h");
   renderSelected();
   renderConv();
   renderEvents();
+})();
+
 })();
