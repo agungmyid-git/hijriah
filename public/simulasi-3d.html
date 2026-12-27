@@ -16,18 +16,19 @@
 <div id="hint"></div>
 <footer><div class="row"><button class="ico" id="prev" title="Mundur sehari"></button><button class="ico" id="play" title="Putar"></button><button class="ico" id="next" title="Maju sehari"></button></div><div id="timeline"><div id="counter"><b id="day"></b><span id="clock"></span></div><input type="range" id="track" min="1" aria-label="Tanggal Hijriah"><div id="ticks"></div></div><select id="speed" aria-label="Kecepatan simulasi"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="today" title="Kembali ke waktu sekarang"><span>Sekarang</span></button></footer>
 <button class="ico" id="quiet" title="Tampilkan kontrol"></button>
-<dialog id="modal"><button id="close" class="ico" title="Tutup">✕</button><small>KALENDER FALAK</small><h2>Memahami fase Bulan</h2><p id="lesson"></p><p>Tombol Ijtimak dan Purnama melompat ke peristiwa berikutnya. Coba putar waktu pada 1×. Satu detik mewakili satu hari. Saat Bulan mengorbit Bumi, bagian yang disinari Matahari terlihat dari sudut yang berubah. Pilih <b>Dari Bumi</b> untuk melihat hasilnya.</p><p>Saat ijtimak, bujur ekliptika Bulan dan Matahari sama. Sesudahnya, sabit muda yang tampak selepas Matahari terbenam disebut hilal. Persentase terang saja tidak menentukan apakah hilal terlihat.</p><p>Tanggal mengikuti pasangan tanggal Masehi dan Hijriah di Kalender Falak dengan pergantian tampilan pukul 00.00 WIB. Hari Hijriah dalam ibadah dimulai saat magrib. Simulasi ini bukan penetapan awal bulan.</p><p>Ukuran dan jarak dipadatkan. Garis orbit adalah proyeksi acuan pada bidang ekliptika. Arah Matahari dibuat tetap. Tampilan dari pusat Bumi menggunakan utara ekliptika di atas, tanpa horizon lokal atau gerhana.</p><p><a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener">Fase Bulan · NASA</a> · <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets" target="_blank" rel="noopener">Tekstur · three.js</a> · <a href="https://hijriah.agung.my.id/">Kalender Hijriah</a></p></dialog>
+<dialog id="modal"><button id="close" class="ico" title="Tutup">✕</button><small>KALENDER FALAK</small><h2>Memahami fase Bulan</h2><p id="lesson"></p><p>Tombol Ijtimak dan Purnama melompat ke peristiwa berikutnya. Coba putar waktu pada 1×. Satu detik mewakili satu hari. Saat Bulan mengorbit Bumi, bagian yang disinari Matahari terlihat dari sudut yang berubah. Pilih <b>Dari Bumi</b> untuk melihat hasilnya.</p><p>Saat ijtimak, bujur ekliptika Bulan dan Matahari sama. Sesudahnya, sabit muda yang tampak selepas Matahari terbenam disebut hilal. Persentase terang saja tidak menentukan apakah hilal terlihat.</p><p>Tanggal mengikuti pasangan tanggal Masehi dan Hijriah di Kalender Falak dengan pergantian tampilan pukul 00.00 sesuai zona waktu simulasi. Hari Hijriah dalam ibadah dimulai saat magrib. Simulasi ini bukan penetapan awal bulan.</p><p>Ukuran dan jarak dipadatkan. Garis orbit adalah proyeksi acuan pada bidang ekliptika. Arah Matahari dibuat tetap. Tampilan dari pusat Bumi menggunakan utara ekliptika di atas, tanpa horizon lokal atau gerhana.</p><p><a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener">Fase Bulan · NASA</a> · <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets" target="_blank" rel="noopener">Tekstur · three.js</a> · <a href="https://hijriah.agung.my.id/">Kalender Hijriah</a></p></dialog>
 <script src="astro.js"></script><script src="table.js"></script><script src="data.js"></script><script src="hijri.js"></script><script>const $=id=>document.getElementById(id), C=$('space'),g=C.getContext('2d'),P=$('preview').getContext('2d'),H=Hijri,R=Math.PI/180,{cos,sin,sqrt,abs,PI,floor}=Math
 const icons={info:'M12 11v6m0-10v.4 M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0',hide:'M2 12Q12 -3 22 12Q12 27 2 12M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',plus:'M5 12H19M12 5V19',minus:'M5 12H19',reset:'M3 4v6h6M3 10a9 9 0 1 1 2 9',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',play:'M7 4L20 12L7 20Z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',today:'M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 0-16 0a8 8 0 1 0 16 0',pick:'M3 6h18v15H3zM7 3v5M17 3v5M3 11h18'}
 function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'" '+(/play|pause/.test(k)?'style="fill:currentColor"':'')+'/></svg>'}
 icons.quiet=icons.hide
 for(let k in icons)if($(k))$(k).insertAdjacentHTML('afterbegin',icon(k))
+const params3d=new URLSearchParams(location.search),oz=Number(params3d.get('z')||7),offset=oz>=-12&&oz<=14&&Number.isInteger(oz*4)?oz:7,minute3d=params3d.get('minute'),zoneLabel=({7:'WIB',8:'WITA',9:'WIT'}[offset]||'UTC'+(offset>=0?'+':'')+offset)
 let W,B,dpr,sky,tex,solar,cam=-.24,tilt=.63,zoom=1,view=false,run=false,clean=false,ready=false,frame=0,last=0,old='',t=now()
-function now(){return Date.now()/86400000+7/24}
+function now(){return Date.now()/86400000+offset/24}
 let min=H.monthStart(H.FIRST,1),max=H.monthStart(H.LAST,12)+H.monthLength(H.LAST,12)-1
 $('date').min=H.toIso(min);$('date').max=H.toIso(max)
 let query=new URLSearchParams(location.search).get('date'),chosen=query&&H.isoDay(query)
-if(chosen>=min&&chosen<=max&&chosen!=null)t=chosen+(now()%1)
+if(chosen>=min&&chosen<=max&&chosen!=null)t=chosen+(minute3d!==null&&/^\d{1,4}$/.test(minute3d)&&+minute3d<1440?+minute3d/1440:now()%1)
 function buf(w,h=w){let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d',{willReadFrequently:true})}
 let seed=17
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -71,7 +72,7 @@ function sphere(ctx,x,y,r,earth,yaw,pitch,rot,sunLon,light,slot){
  c.putImageData(a,0,0);ctx.drawImage(c.canvas,x-r,y-r,r*2,r*2)
 }
 function state(){
- let jd=t+2440587.5-7/24,jde=jd+Astro.deltaT(new Date(t*864e5).getUTCFullYear())/86400,m=Astro.moon(jde),s=Astro.sun(jde),angle=(m.lon-s.lon+360)%360,a=angle*R,b=m.lat*R,v=cos(a)*cos(b),dist=m.dist/s.dist,n=sqrt(1+dist*dist-2*dist*v),light=[sin(a)/n,sin(b)*cos(a)/n,(dist-v)/n]
+ let jd=t+2440587.5-offset/24,jde=jd+Astro.deltaT(new Date(t*864e5).getUTCFullYear())/86400,m=Astro.moon(jde),s=Astro.sun(jde),angle=(m.lon-s.lon+360)%360,a=angle*R,b=m.lat*R,v=cos(a)*cos(b),dist=m.dist/s.dist,n=sqrt(1+dist*dist-2*dist*v),light=[sin(a)/n,sin(b)*cos(a)/n,(dist-v)/n]
  let phase=angle<6||angle>354?'Bulan baru':abs(angle-180)<6?'Purnama':abs(angle-90)<6?'Kuartal pertama':abs(angle-270)<6?'Kuartal terakhir':angle<90?'Sabit muda':angle<180?'Cembung membesar':angle<270?'Cembung mengecil':'Sabit tua'
  let day=floor(t),h=H.fromDay(day),len=H.monthLength(h.y,h.m),date=H.toIso(day)
  if(old!==date){
@@ -80,7 +81,7 @@ function state(){
  $('ticks').innerHTML=[1,5,10,15,20,25,len].map(i=>'<button data-d="'+i+'">'+i+'</button>').join('')
  $('prev').disabled=day<=min;$('next').disabled=day>=max
  }
- $('clock').textContent=new Date(floor(t*1440+.000001)*60000).toISOString().slice(11,16)+' WIB'
+ $('brand').href='/?date='+date+'&minute='+floor((t-floor(t))*1440+.000001); $('clock').textContent=new Date(floor(t*1440+.000001)*60000).toISOString().slice(11,16)+ ' '+zoneLabel
  $('phase').textContent=phase;$('stats').textContent=((1+light[2])*50).toLocaleString('id-ID',{maximumFractionDigits:1})+'% terang · '+Math.round(m.dist).toLocaleString('id-ID')+' km'
  $('lesson').textContent=phase+'. Sudut pisah Bulan dan Matahari dari pusat Bumi sekitar '+(Math.acos(v)/R).toFixed(1).replace('.',',')+'°. '+(v>.8?'Keduanya tampak berdekatan di langit.':v<-.8?'Keduanya berada di arah yang hampir berlawanan.':'Dari Bumi, kita melihat sebagian sisi siang dan sebagian sisi malam Bulan.')
  return {a,b,light,rot:Astro.gmst(jd)*R,lon:s.lon*R,dist:m.dist/384400}
@@ -139,11 +140,11 @@ document.onfullscreenchange=()=>{$('full').querySelector('span').textContent=doc
 $('info').onclick=()=>{stop();$('modal').showModal()};$('close').onclick=()=>$('modal').close()
 onkeydown=e=>{if($('modal').open||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=='Escape'&&clean)quiet();if(e.key=='ArrowRight')set(t+1);if(e.key=='ArrowLeft')set(t-1);if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();$('play').click()}}
 function eventTime(target){
- let jd=t+2440587.5-7/24
+ let jd=t+2440587.5-offset/24
  function difference(time){let j=time+Astro.deltaT(new Date((time-2440587.5)*864e5).getUTCFullYear())/86400;return (Astro.moon(j).lon-Astro.sun(j).lon-target+540)%360-180}
  let step=(-difference(jd)+360)%360,guess=jd+(step<.0001?360:step)/12.190749
  for(let i=0;i<12;i++)guess-=difference(guess)/12.190749
- let when=guess-2440587.5+7/24
+ let when=guess-2440587.5+offset/24
  if(when>=max+1){stop();$('lesson').textContent='Peristiwa berikutnya berada di luar rentang kalender. Pilih tanggal yang lebih awal.';$('modal').showModal();return}set(when)
 }
 $('newmoon').onclick=()=>eventTime(0)

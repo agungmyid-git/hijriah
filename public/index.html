@@ -63,7 +63,40 @@
 <p class="refs">Bacaan lanjutan &nbsp; <a href="https://simbi.kemenag.go.id/eliterasi/storage/perpustakaan/slims/repository/a5f2ab57a51eee8abdc3f1466819dbfe.pdf#page=59">Kemenag · Hisab rukyat</a> · <a href="https://stageof-balikpapan.bmkg.go.id/geofisika/hilal">BMKG · Hilal</a> · <a href="https://science.nasa.gov/moon/moon-phases/">NASA · Fase Bulan</a></p>
 </details></section>
 
-  <div class="layout">
+  <section class="card hik" id="sejarah">
+<div class="book"><svg viewBox="0 0 100 88" width="86" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="44" r="42" opacity=".15"/><path d="M50 41Q37 30 18 32V65Q37 63 50 74Q63 63 82 65V32Q63 30 50 41V74M13 37H11V71Q33 68 48 78H52Q67 68 89 71V37H87M25 42L42 46M25 49L42 53M25 56L38 59M58 46L75 42M58 53L75 49M62 59L75 56"/><path fill="currentColor" stroke="none" d="M54 9A12 12 0 1 0 63 24A11 11 0 0 1 54 9M64 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg></div>
+<div class="story"><div class="storytop"><h2 id="storytitle"></h2><button id="archive" aria-expanded="false" aria-controls="collection">Arsip kisah</button></div><div id="storybody"></div></div>
+<div id="collection" hidden></div></section>
+<section class="card observ" id="observ" aria-labelledby="lokTitle">
+<div class="oh"><div><h2 id="lokTitle">Langit setempat</h2><div id="daylocal"></div></div>
+<button type="button" id="placeBtn" aria-haspopup="dialog"><span id="citylabel"></span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l5 5 5-5"/></svg></button></div>
+<div class="opanel"><div class="chartbox">
+<div class="ctop"><div><b>Ketinggian di atas ufuk</b><div class="key"><span>Matahari</span><span>Bulan</span></div></div><label class="ct"><input aria-label="Jam pengamatan lokal" id="ltime" type="time"><span id="zlabel"></span></label></div>
+<div id="plot" aria-hidden="true"></div>
+<input type="range" min="0" max="1439" step="1" id="playhour" aria-label="Geser jam pengamatan">
+<div class="obottom"><span>Geser untuk mengubah jam</span><button id="ltoday">Sekarang</button></div>
+</div>
+<div id="localstats">
+<div class="bodypos" id="solar"></div>
+<div class="bodypos" id="lunar"></div>
+</div></div>
+<details id="skyhelp"><summary>Cara membaca posisi dan waktu</summary><div>
+<p id="locationtext"></p><p>Garis mendatar 0° menunjukkan ufuk. Garis putus-putus di bawahnya menandakan benda langit berada di bawah ufuk. Ketinggian dihitung untuk pusat benda langit, dilihat dari lokasi pilihan tanpa pembiasan. Azimut diukur searah jarum jam dari utara sejati, dengan timur 90°, selatan 180°, dan barat 270°.</p>
+<p>Waktu terbit dan terbenam memakai tepi atas piringan, pembiasan standar 34′ dan ufuk datar di permukaan laut. Karena itu, waktunya bisa sedikit berbeda dari saat garis memotong 0°. Tanda — berarti tidak ada peristiwa itu pada tanggal setempat. Cuaca, elevasi dan halangan di sekitar dapat memengaruhi pengamatan.</p>
+<p>Ilustrasi masjid mengikuti suasana waktu. Gunakan grafik dan angka untuk posisi. Data hisab awal bulan tetap memakai contoh Banda Aceh. Posisi di atas ufuk belum menjamin hilal terlihat.</p>
+<a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener">Acuan terbit dan terbenam · USNO ↗</a></div></details>
+</section>
+<dialog id="choose" aria-labelledby="chooseTitle"><form id="locForm">
+<div class="falrow"><h2 id="chooseTitle">Lokasi pengamatan</h2><button type="button" id="locClose" aria-label="Tutup lokasi">×</button></div>
+<p>Pilih kota atau gunakan koordinat sendiri. Lokasi perangkat hanya diminta jika Anda menekan tombol di bawah.</p>
+<button type="button" id="gps">Gunakan lokasi perangkat</button>
+<label>Kota atau wilayah<select id="city"></select></label>
+<div class="coords"><label>Lintang (°)<input type="text" required inputmode="text" id="lat"></label><label>Bujur (°)<input type="text" inputmode="text" required id="lon"></label></div>
+<small>Selatan dan barat memakai tanda minus. Contoh Indramayu −6,327 dan 108,320.</small>
+<label>Zona waktu<select id="tz"></select></label>
+<p id="gpsStatus" role="status"></p>
+<button class="btn" id="useLocation">Terapkan lokasi</button></form></dialog>
+<div class="layout">
     <section class="card cal" aria-labelledby="calTitle">
       <div class="cal-head">
         <button type="button" class="nav" id="prev" aria-label="Bulan sebelumnya">‹</button>
